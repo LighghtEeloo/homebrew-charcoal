@@ -1,25 +1,25 @@
 class CharcoalDict < Formula
   desc "A command line dictionary"
   homepage "https://github.com/LighghtEeloo/charcoal"
-  version "0.3.2"
+  version "0.3.3"
   if OS.mac?
     if Hardware::CPU.arm?
-      url "https://github.com/LighghtEeloo/charcoal/releases/download/v0.3.2/charcoal-dict-aarch64-apple-darwin.tar.xz"
-      sha256 "d47715fd70670bda1dc9828da96ddb3a81ef4881050023e9a9673c3117c53de6"
+      url "https://github.com/LighghtEeloo/charcoal/releases/download/v0.3.3/charcoal-dict-aarch64-apple-darwin.tar.xz"
+      sha256 "f5609b8dfdd9a211da52caf7327f2523cb0171dfa57a920ac6b2d1717842682d"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/LighghtEeloo/charcoal/releases/download/v0.3.2/charcoal-dict-x86_64-apple-darwin.tar.xz"
-      sha256 "cbca58abd85725375c9a4e8abdb9c2b5f26e3efffc830e4f856473970970e758"
+      url "https://github.com/LighghtEeloo/charcoal/releases/download/v0.3.3/charcoal-dict-x86_64-apple-darwin.tar.xz"
+      sha256 "2b6b2efaeb66f7a94811ade2042337be997a7e0fd4696834727be2f62f60e06f"
     end
   end
   if OS.linux?
     if Hardware::CPU.arm?
-      url "https://github.com/LighghtEeloo/charcoal/releases/download/v0.3.2/charcoal-dict-aarch64-unknown-linux-gnu.tar.xz"
-      sha256 "9c117e8f2b973470e3acb93f1bbe0582291b4eb965c7a6b1720492154d7f17a9"
+      url "https://github.com/LighghtEeloo/charcoal/releases/download/v0.3.3/charcoal-dict-aarch64-unknown-linux-gnu.tar.xz"
+      sha256 "c8372276c5c43c50f3c53ca8b85aaaeee013325f5e2b519b7ba33811081bed5e"
     end
     if Hardware::CPU.intel?
-      url "https://github.com/LighghtEeloo/charcoal/releases/download/v0.3.2/charcoal-dict-x86_64-unknown-linux-gnu.tar.xz"
-      sha256 "714d253255780674b81f0214851b71d75f1fecff660bc220ba69e2ae7be69649"
+      url "https://github.com/LighghtEeloo/charcoal/releases/download/v0.3.3/charcoal-dict-x86_64-unknown-linux-gnu.tar.xz"
+      sha256 "dba035148c1c83ac9d2ab5fb0bbe7349dd3b6347b10a8c5d92f0145143270074"
     end
   end
   license "MIT"
@@ -48,10 +48,18 @@ class CharcoalDict < Formula
   end
 
   def install
-    bin.install "charcoal" if OS.mac? && Hardware::CPU.arm?
-    bin.install "charcoal" if OS.mac? && Hardware::CPU.intel?
-    bin.install "charcoal" if OS.linux? && Hardware::CPU.arm?
-    bin.install "charcoal" if OS.linux? && Hardware::CPU.intel?
+    if OS.mac? && Hardware::CPU.arm?
+      bin.install "charcoal"
+    end
+    if OS.mac? && Hardware::CPU.intel?
+      bin.install "charcoal"
+    end
+    if OS.linux? && Hardware::CPU.arm?
+      bin.install "charcoal"
+    end
+    if OS.linux? && Hardware::CPU.intel?
+      bin.install "charcoal"
+    end
 
     install_binary_aliases!
 
